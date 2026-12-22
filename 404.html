@@ -4,23 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MallDrop</title>
+<meta name="theme-color" content="#e0795d">
+<link rel="icon" href="/assets/icon.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="msg">
+<svg class="awn" id="awning" preserveAspectRatio="none" viewBox="0 0 1200 74" aria-hidden="true"><path d="M0 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M100 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M200 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M300 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M400 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M500 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M600 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M700 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M800 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M900 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M1000 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M1100 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path></svg>
+<div class="wrap">
+<div class="nav"><a class="brand" href="/"><img src="/assets/icon.png" alt="">MallDrop</a></div>
 <main id="content">
 <h1>Page not found</h1>
 <p><a href="/">Go to the MallDrop home page</a></p>
 </main>
+</div>
 <script>
 (function () {
   var m = location.pathname.match(/^\/(c|p)\/([0-9a-fA-F-]{36})\/?$/);
   if (!m) return;
   var href = "malldrop://" + m[1] + "/" + m[2].toLowerCase();
   document.getElementById("content").innerHTML =
-    '<h1>MallDrop</h1>' +
-    '<p class="meta">This link opens in the MallDrop app. Sign in to view it.</p>' +
+    '<h1>Someone shared this with you</h1>' +
+    '<p>This link opens in the MallDrop app. Sign in to view it.</p>' +
     '<p><a class="button" id="open" href="">Open in MallDrop</a></p>' +
-    '<p class="meta">Get MallDrop: coming soon to the App Store.</p>';
+    '<p>Get MallDrop: coming soon to the App Store.</p>' +
+    '<p><a href="/">See what MallDrop does</a></p>';
   document.getElementById("open").setAttribute("href", href);
 })();
 </script>

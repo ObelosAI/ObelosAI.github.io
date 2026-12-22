@@ -3,18 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MallDrop</title>
+<title>MallDrop: save things you want from any shop</title>
+<meta name="description" content="Save products from any shop, sort them into collections, and share a list with a link. Coming soon to iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://malldrop.app/">
+<meta property="og:title" content="MallDrop">
+<meta property="og:description" content="Save products from any shop, sort them into collections, and share a list with a link. Coming soon to iPhone.">
+<meta property="og:image" content="https://malldrop.app/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e0795d">
+<link rel="icon" href="/assets/icon.png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-<h1>MallDrop</h1>
-<p class="meta">Save the things you want. Organize them into collections. Share them when you're ready.</p>
-<ul>
-<li><a href="/malldrop-legal/privacy.html">Privacy Policy</a></li>
-<li><a href="/malldrop-legal/terms.html">Terms of Service</a></li>
-</ul>
-<p>Support: <a href="mailto:obelosai@icloud.com">obelosai@icloud.com</a></p>
-</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="lamp" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="27" ry="4" fill="#0002"></ellipse><path d="M47 48h6v40h-6z" fill="#8a5a1f"></path><ellipse cx="50" cy="89" rx="20" ry="5" fill="#b87c30"></ellipse><path d="M34 10h32l15 40H19z" fill="#f3b23e"></path><path d="M55 10h11l15 40H63z" fill="#d8922a"></path><ellipse cx="50" cy="50" rx="31" ry="4" fill="#ffe3a1"></ellipse></symbol>
+ <symbol id="chair" viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="38" ry="4" fill="#0002"></ellipse><path d="M27 72l-6 21M73 72l6 21" stroke="#6b3f22" stroke-width="5" stroke-linecap="round"></path><path d="M24 20q0-12 12-12h28q12 0 12 12v38H24z" fill="#2f6f73"></path><path d="M62 8h2q12 0 12 12v38H62z" fill="#245659"></path><path d="M12 44q0-8 8-8t8 8v16h44V44q0-8 8-8t8 8v24q0 9-9 9H21q-9 0-9-9z" fill="#3c878b"></path><path d="M28 56h44v10H28z" fill="#58a5a8"></path></symbol>
+ <symbol id="shoe" viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="44" ry="4" fill="#0002"></ellipse><path d="M8 68V38q8 7 20 1l6-9q20 22 46 26 13 2 13 12z" fill="#e8553d"></path><path d="M8 68V38q8 7 20 1l3 29z" fill="#b93c28"></path><path d="M6 66h88v5q0 7-7 7H13q-7 0-7-7z" fill="#fffaf2"></path><path d="M40 44l7-6M48 50l7-6M57 54l6-6" stroke="#fffaf2" stroke-width="3.5" stroke-linecap="round"></path></symbol>
+ <symbol id="vase" viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="25" ry="4" fill="#0002"></ellipse><path d="M50 46C48 30 40 20 32 10M51 46c0-16 8-24 17-32M50 46V8" stroke="#4d6b3c" stroke-width="2.6" fill="none"></path><circle cx="31" cy="11" r="8" fill="#f08a78"></circle><circle cx="69" cy="14" r="8" fill="#f4b740"></circle><circle cx="50" cy="9" r="8" fill="#fff"></circle><path d="M41 42h18v8q18 9 18 25 0 18-18 18H41q-18 0-18-18 0-16 18-25z" fill="#3a5fa8"></path><path d="M59 50q18 9 18 25 0 18-18 18h-6q12-8 12-22 0-13-6-21z" fill="#2b4a87"></path></symbol>
+ <symbol id="mug" viewBox="0 0 100 100"><ellipse cx="46" cy="86" rx="34" ry="4" fill="#0002"></ellipse><path d="M70 40h8q14 0 14 14T78 68h-8" fill="none" stroke="#c98a1c" stroke-width="7"></path><path d="M16 26h58v46q0 13-13 13H29q-13 0-13-13z" fill="#eeb03a"></path><path d="M60 26h14v46q0 13-13 13h-5q4-5 4-13z" fill="#c98a1c"></path><ellipse cx="45" cy="26" rx="29" ry="6" fill="#5b3417"></ellipse></symbol>
+ <symbol id="tote" viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="34" ry="4" fill="#0002"></ellipse><path d="M34 42V24q0-15 16-15t16 15v18" fill="none" stroke="#7a3d20" stroke-width="5"></path><path d="M18 36h64l6 56H12z" fill="#a9572f"></path><path d="M68 36h14l6 56H70z" fill="#88421f"></path><path d="M42 50h16v13H42z" fill="#f0cf9b"></path></symbol>
+ <symbol id="cans" viewBox="0 0 100 100"><path d="M18 62V50a32 32 0 0 1 64 0v12" fill="none" stroke="#2a2a33" stroke-width="8"></path><rect x="9" y="54" width="22" height="34" rx="10" fill="#4a4a5a"></rect><rect x="69" y="54" width="22" height="34" rx="10" fill="#4a4a5a"></rect><rect x="24" y="56" width="9" height="30" rx="4" fill="#e8553d"></rect><rect x="67" y="56" width="9" height="30" rx="4" fill="#e8553d"></rect></symbol>
+ <symbol id="plant" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="25" ry="4" fill="#0002"></ellipse><path d="M50 66C22 60 14 40 16 24c20 4 34 18 34 42z" fill="#3f7d4a"></path><path d="M50 66c28-6 36-28 34-46-20 4-34 20-34 46z" fill="#5a9c5f"></path><path d="M50 68C38 44 42 18 50 6c8 12 12 38 0 62z" fill="#77b56f"></path><path d="M28 64h44l-5 30H33z" fill="#d9714f"></path><path d="M60 64h12l-5 30H58z" fill="#b95738"></path></symbol>
+</svg>
+ <main>
+ <div class="hero">
+  <svg class="awn" id="awning" preserveAspectRatio="none" viewBox="0 0 1200 74" aria-hidden="true"><path d="M0 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M100 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M200 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M300 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M400 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M500 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M600 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M700 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M800 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M900 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path><path d="M1000 0h100v40a50 32 0 0 1-100 0z" fill="#b9492f"></path><path d="M1100 0h100v40a50 32 0 0 1-100 0z" fill="#fff6ee"></path></svg>
+  <div class="wrap">
+   <div class="nav"><span class="brand"><img src="/assets/icon.png" alt="">MallDrop</span><a href="#how">How it works</a></div>
+   <div class="hg">
+    <div>
+     <h1>Save things you want from any shop. Keep them in one place.</h1>
+     <p class="lead">MallDrop is an iPhone app for the things you're thinking about buying. Sort them into collections, add notes, and share a list with a link.</p>
+     <div class="store"><img src="/assets/app-store-badge.svg" alt="Download on the App Store"><b>Coming soon</b></div>
+    </div>
+    <div class="phone"><img src="/assets/products.jpg" width="640" height="1391" alt="MallDrop showing eight saved products from different shops"></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap steps">
+  <div><svg viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#f9d3c4"></rect><use href="#shoe" x="30" y="30" width="130" height="130"></use><use href="#lamp" x="160" y="30" width="125" height="125"></use></svg><h3>Save it</h3><p>Share a product to MallDrop from Safari or a shopping app. It keeps the photo, name and price.</p></div>
+  <div><svg viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#cfe3e1"></rect><use href="#chair" x="20" y="35" width="125" height="125"></use><use href="#plant" x="155" y="30" width="125" height="125"></use></svg><h3>Sort it</h3><p>Group things into collections, like a birthday list or ideas for the living room.</p></div>
+  <div><svg viewBox="0 0 300 190" aria-hidden="true"><rect width="300" height="190" fill="#f8e1ac"></rect><use href="#tote" x="25" y="32" width="125" height="125"></use><use href="#cans" x="155" y="32" width="120" height="120"></use></svg><h3>Share it</h3><p>Send one link. Friends open the collection in MallDrop, with your notes on each item.</p></div>
+ </div>
+ <div class="saf" id="how"><div class="wrap">
+  <div class="top"><h2>Save from Safari without leaving the page.</h2><p>MallDrop is in your iPhone's Share menu, so there's nothing to copy or paste. It works from many shopping apps, too.</p></div>
+  <ol class="three">
+   <li><div class="phone"><img src="/assets/safari-share.jpg" width="640" height="1391" alt="A product page in Safari with the menu open and Share at the top" loading="lazy"></div><h3>1. Tap Share</h3><p>Find something you like and tap the Share button. On newer iPhones, it's under the ••• button.</p></li>
+   <li><div class="phone"><img src="/assets/share-menu.jpg" width="640" height="1391" alt="The iPhone Share menu with MallDrop in the row of apps" loading="lazy"></div><h3>2. Choose MallDrop</h3><p>It's in the row with your other apps. If you don't see it, tap More.</p></li>
+   <li><div class="phone"><img src="/assets/save-screen.jpg" width="640" height="1391" alt="The MallDrop save screen with the product name, brand, price and a list of collections" loading="lazy"></div><h3>3. Save it</h3><p>Check the details, pick a collection if you like, and go back to browsing.</p></li>
+  </ol>
+ </div></div>
+ <div class="share"><div class="wrap sg">
+  <div class="phone"><img src="/assets/collection.jpg" width="640" height="1391" alt="A Birthday collection in MallDrop with four products and a Share button" loading="lazy"></div>
+  <div><h2>When you update the list, they see the update.</h2><p>Friends can save your collection to their own MallDrop and it stays current. They can also make a copy and change it however they like.</p><p>Your collections stay private until you choose to share one.</p></div>
+ </div></div>
+ <div class="end"><div class="wrap"><h2>MallDrop is almost open.</h2><div class="store"><b>Coming soon to iPhone</b></div></div></div>
+ </main>
+ <footer class="wrap foot"><b>MallDrop</b><span><a href="/malldrop-legal/privacy.html">Privacy Policy</a><a href="/malldrop-legal/terms.html">Terms of Service</a><a href="mailto:obelosai@icloud.com">Support</a></span></footer>
 </body>
 </html>

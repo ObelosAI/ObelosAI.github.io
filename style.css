@@ -1,8 +1,61 @@
-:root{--bg:#FAF7F2;--ink:#1A1A22;--mute:#6b6b74;--accent:#DF7A5E}
-@media (prefers-color-scheme:dark){:root{--bg:#1A1A22;--ink:#F2EFEA;--mute:#a3a3ad}}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
-main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
-h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:32px 0 8px}
-.meta{color:var(--mute);font-size:14px;margin:0 0 24px}a{color:var(--accent)}
-li{margin:4px 0}
-.button{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none}
+@font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;color:#1a1814;background:#faf7f1;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+svg,img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,20px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px;font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.brand img{width:40px;height:40px;border-radius:9px}
+.nav a{text-decoration:none;font-size:16px}
+.store{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.store img{height:54px;width:auto}
+.store b{font-size:17px;font-weight:600}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-block:32px;font-size:15px}
+.foot span{display:flex;flex-wrap:wrap;gap:12px 24px}
+.phone{width:290px;flex:none;border-radius:46px;background:#15130f;padding:10px;box-shadow:0 26px 50px rgba(40,20,10,.26)}
+body{background:#fbf7f0}
+.hero{background:#e0795d;color:#24100a;position:relative}
+.awn{height:74px;display:block;width:100%}
+.hg{display:grid;grid-template-columns:1.15fr auto;gap:48px;align-items:center;padding-block:20px 72px}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.lead{font-size:20px;max-width:32em;margin:22px 0 30px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-block:80px}
+.steps svg{width:100%;height:190px;margin-bottom:20px}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.share{background:#24100a;color:#fff1ea}
+.sg{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center;padding-block:76px}
+.sg p{margin-top:18px;font-size:19px;max-width:32em}
+.end{background:#f6c9b8;color:#24100a}
+.end .wrap{padding-block:64px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+@media(max-width:820px){
+ .hg,.sg{grid-template-columns:1fr;justify-items:start}
+ .phone{justify-self:center}
+ .steps{grid-template-columns:1fr}
+}
+@media(max-width:380px){.phone{width:264px}}
+.steps svg{height:auto}
+.saf{background:#f8dc97;color:#24100a}
+.saf .wrap{padding-block:80px}
+.saf .top{max-width:40em;margin-bottom:48px}
+.saf .top p{font-size:19px;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;justify-items:center;list-style:none;margin:0;padding:0}
+.three li{width:290px;max-width:100%}
+.three h3{margin-top:24px}
+@media(max-width:1000px){.three{grid-template-columns:1fr;gap:56px}}
+.phone img{width:100%;height:auto;border-radius:37px}
+.foot{align-items:center}
+@media(min-width:561px) and (max-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:24px;padding-block:56px}}
+:root{color-scheme:light}
+.nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible{outline:3px solid #24100a;outline-offset:3px}
+.brand{text-decoration:none}
+/* share-link and not-found page */
+.msg{min-height:100vh;background:#e0795d;color:#24100a}
+.msg main{padding-block:48px 80px;max-width:38em}
+.msg p{font-size:19px;margin-top:18px}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:10px;background:#24100a;color:#fff;font-weight:600;text-decoration:none}
+@media(max-width:360px){.phone{width:100%;max-width:264px}}
