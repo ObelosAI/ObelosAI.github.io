@@ -1,0 +1,79 @@
+/* Shared collection and product pages (share.js). Loaded after style.css. */
+.shared .page{min-height:100vh;background:#fbf7f0;color:#24100a;display:flex;flex-direction:column}
+.shared footer{width:100%}
+.shared ul{margin:0;padding:0}
+.shared main{width:100%;background:none;flex:1 0 auto}
+.shared header{background:#e0795d}
+.shared .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px}
+.shared .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;text-decoration:none}
+.shared .brand img{width:40px;height:40px;border-radius:9px}
+.shared .open{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px}
+.shared .head{padding-block:28px 44px}
+.shared h1{font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.04em;font-weight:800;overflow-wrap:anywhere}
+.shared .by{font-size:19px;margin-top:14px}
+.shared .list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;padding-block:48px 28px}
+.shared .it a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.shared .it img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.shared .row{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:20px;font-weight:700;line-height:1.25}
+.shared .br{color:#6d5349;font-size:16px;margin-top:2px}
+.shared .note{background:#f8dc97;border-radius:4px 14px 14px 14px;padding:10px 14px;margin-top:12px;font-size:16px}
+.shared .go{margin-top:auto;padding-top:12px;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.shared .it a:hover .go{text-decoration-thickness:3px}
+.shared .small{font-size:15px;color:#6d5349;padding-bottom:56px}
+.shared .own{background:#24100a;color:#fff1ea}
+.shared .own .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;padding-block:52px}
+.shared h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.shared .own p{margin-top:8px;max-width:34em}
+.shared .own a{font-weight:600}
+.shared .store{display:flex;align-items:center;gap:20px;font-weight:600}
+.shared .store img{height:54px}
+.shared footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:24px;font-size:15px}
+.shared footer a{display:inline-flex;align-items:center;min-height:44px}
+.shared .one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:52px 64px}
+.shared .one img{width:100%;height:auto;border-radius:18px}
+.shared .one h1{font-size:clamp(38px,5vw,64px)}
+.shared .one .p{font-size:28px;font-weight:700;margin-top:12px}
+.shared .one .note{font-size:18px;margin-top:22px}
+.shared .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;margin-top:26px;border-radius:12px;background:#24100a;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.shared .gone{padding-block:72px 96px;max-width:38em}
+.shared .gone h1{font-size:clamp(38px,5vw,60px)}
+.shared .gone p{font-size:19px;margin-top:18px}
+@media(max-width:760px){
+.shared .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;padding-top:28px}
+.shared .head{padding-block:16px 30px}
+.shared .row{flex-direction:column;gap:0;font-size:17px;margin-top:10px}
+.shared .br{font-size:15px}
+.shared .note{font-size:15px;padding:8px 11px}
+.shared .one{grid-template-columns:1fr;gap:24px;padding-block:24px 48px}
+.shared .btn{width:100%}
+}
+.shared .nav a{font-size:16px}.shared .nav .brand{font-size:20px}
+.shared .open{text-decoration:underline;text-underline-offset:4px}
+.shared .it>*{display:flex;flex-direction:column;height:100%}
+.shared .pic{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#efe8db;display:flex;align-items:center;justify-content:center}
+.shared .one .pic{border-radius:18px}
+.shared .pic img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:0}
+.shared .pic span{padding:12px;text-align:center;font-weight:600;color:#6d5349;overflow-wrap:anywhere}
+.shared .row span,.shared .br,.shared .note,.shared h1{overflow-wrap:anywhere}
+.shared .note{white-space:pre-line}
+.shared .btn{border:0;font-family:inherit;cursor:pointer}
+.shared .btn:focus-visible{outline:3px solid #b9492f;outline-offset:3px}
+.shared .own a:focus-visible{outline-color:#fff1ea}
+.shared .empty{padding-block:56px;font-size:19px}
+.shared .row span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.shared .row span+span{flex:none;overflow-wrap:normal;white-space:nowrap}
+.shared .one .small{padding:14px 0 0}
+/* "Get the app" popup: a sheet at the bottom on phones, centred on computers. */
+.offer{border:0;padding:0;width:min(420px,100% - 32px);max-width:none;border-radius:22px;background:#fbf7f0;color:#24100a;box-shadow:0 24px 70px rgba(36,16,10,.4)}
+.offer::backdrop{background:rgba(36,16,10,.55)}
+.offer .in{position:relative;padding:32px 28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.offer img{width:72px;height:72px;border-radius:16px;box-shadow:0 2px 10px rgba(36,16,10,.16)}
+.shared .offer h2{font-size:28px;margin-top:18px}
+.offer p{margin-top:10px;font-size:17px}
+.shared .offer .btn{width:100%;margin-top:22px}
+.offer .later{min-height:48px;width:100%;margin-top:6px;border:0;background:none;color:inherit;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
+.offer .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:400 30px/1 system-ui;cursor:pointer}
+.offer .x:hover,.offer .later:hover{background:#efe8db;border-radius:12px}
+.offer button:focus-visible{outline:3px solid #b9492f;outline-offset:-3px}
+@media(max-width:560px){.offer{width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}.offer .in{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:no-preference){.offer[open]{animation:offer .28s ease-out}@keyframes offer{from{transform:translateY(40px);opacity:0}}}

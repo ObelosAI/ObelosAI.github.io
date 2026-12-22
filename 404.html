@@ -8,6 +8,9 @@
 <link rel="icon" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/share.css?v=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
 </head>
 <body class="msg">
 <div class="awn"></div>
@@ -25,12 +28,13 @@
   var href = "malldrop://" + m[1] + "/" + m[2].toLowerCase();
   document.getElementById("content").innerHTML =
     '<h1>Someone shared this with you</h1>' +
-    '<p>This link opens in the MallDrop app. Sign in to view it.</p>' +
+    '<p>If it doesn\'t show up here, open it in the MallDrop app.</p>' +
     '<p><a class="button" id="open" href="">Open in MallDrop</a></p>' +
     '<p>Get MallDrop: coming soon to the App Store.</p>' +
     '<p><a href="/">See what MallDrop does</a></p>';
   document.getElementById("open").setAttribute("href", href);
 })();
 </script>
+<script src="/share.js?v=1"></script>
 </body>
 </html>
