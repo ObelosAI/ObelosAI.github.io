@@ -1,6 +1,5 @@
 @font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
 body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;color:#1a1814;background:#faf7f1;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
@@ -67,3 +66,14 @@ body.msg{background:#b9492f linear-gradient(#e0795d,#e0795d)}
 main,.foot{background:#fbf7f0}
 .foot{box-shadow:0 0 0 100vmax #fbf7f0;clip-path:inset(0 -100vmax)}
 .msg main{background:none}
+/* "How it works" fits in one computer window: phones shrink with the window height. */
+.saf .wrap{padding-block:56px}
+@media(min-width:1001px){
+ .saf .wrap{padding-block:36px}
+ .saf .top{max-width:none;margin-bottom:28px}
+ .saf .top p{margin-top:8px}
+ .three li{text-align:center}
+ .three .phone{width:clamp(190px,calc((100vh - 400px)*.46),290px);padding:8px;border-radius:38px;margin-inline:auto}
+ .three .phone img{border-radius:30px}
+ .three h3{margin-top:16px}
+}
