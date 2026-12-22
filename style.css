@@ -18,7 +18,9 @@ svg,img{display:block}
 .phone{width:290px;flex:none;border-radius:46px;background:#15130f;padding:10px;box-shadow:0 26px 50px rgba(40,20,10,.26)}
 body{background:#fbf7f0}
 .hero{background:#e0795d;color:#24100a;position:relative}
-.awn{height:74px;display:block;width:100%}
+.awn{height:74px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74' preserveAspectRatio='none'%3E%3Cpath d='M0 0h100v40a50 32 0 0 1-100 0z' fill='%23b9492f'/%3E%3Cpath d='M100 0h100v40a50 32 0 0 1-100 0z' fill='%23fff6ee'/%3E%3C/svg%3E") 0 0/200px 100% round no-repeat}
+html{background:#b9492f}
+@media(max-width:820px){.awn{height:46px;background-size:112px 100%}}
 .hg{display:grid;grid-template-columns:1.15fr auto;gap:48px;align-items:center;padding-block:20px 72px}
 h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
 .lead{font-size:20px;max-width:32em;margin:22px 0 30px}
@@ -59,3 +61,9 @@ a:focus-visible{outline:3px solid #24100a;outline-offset:3px}
 .msg p{font-size:19px;margin-top:18px}
 .button{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:10px;background:#24100a;color:#fff;font-weight:600;text-decoration:none}
 @media(max-width:360px){.phone{width:100%;max-width:264px}}
+/* The body colour fills the strip behind the clock in iPhone browsers, so it matches the awning. */
+body{background:#b9492f}
+body.msg{background:#b9492f linear-gradient(#e0795d,#e0795d)}
+main,.foot{background:#fbf7f0}
+.foot{box-shadow:0 0 0 100vmax #fbf7f0;clip-path:inset(0 -100vmax)}
+.msg main{background:none}
