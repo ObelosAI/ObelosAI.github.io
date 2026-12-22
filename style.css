@@ -5,7 +5,7 @@ body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;color:#1a1814;background
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 svg,img{display:block}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,20px)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(20px,5vw,40px)}
 .nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px;font-weight:600}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
 .brand img{width:40px;height:40px;border-radius:9px}
