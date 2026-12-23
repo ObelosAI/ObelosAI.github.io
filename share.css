@@ -71,6 +71,7 @@
 .face{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f8dc97;color:#24100a;font-size:22px;font-weight:700}
 .face img{width:100%;height:100%;object-fit:cover}
 .shared .one .face img{border-radius:0}
+.shared .who+.who{margin-top:12px}
 /* "Get the app" popup: a sheet at the bottom on phones, centred on computers. */
 .offer{border:0;padding:0;width:min(420px,100% - 32px);max-width:none;border-radius:22px;background:#fbf7f0;color:#24100a;box-shadow:0 24px 70px rgba(36,16,10,.4)}
 .offer::backdrop{background:rgba(36,16,10,.55)}

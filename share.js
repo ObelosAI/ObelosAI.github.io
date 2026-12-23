@@ -60,6 +60,9 @@
   function who(data, text) {
     return el("div", { class: "who" }, [face(data), el("div", {}, [el("b", { text: "@" + data.username }), el("span", { text: text })])]);
   }
+  function byline(label, person) {
+    return el("div", { class: "who" }, [face(person), el("div", {}, [el("span", { text: label }), el("b", { text: "@" + person.username })])]);
+  }
   function storeLink(item, props, children) {
     var url = webLink(item.url);
     if (!url) return el("div", props, children);
@@ -93,10 +96,11 @@
     Array.prototype.slice.call(document.body.children).forEach(function (n) { if (n.tagName !== "SCRIPT") n.remove(); });
     document.body.insertBefore(page, document.body.firstChild);
   }
-  function message(heading, text, withApp, retry) {
+  function message(heading, text, withApp, retry, more) {
     var button = retry ? el("button", { class: "btn", type: "button", text: "Try again" }) : null;
     if (button) button.onclick = load;
-    show(heading, [header(withApp), el("main", { class: "wrap gone" }, [el("h1", { text: heading }), text ? el("p", { text: text }) : null, button])]);
+    show(heading, [header(withApp), el("main", { class: "wrap gone" }, [el("h1", { text: heading }), text ? el("p", { text: text }) : null, button,
+      more ? el("a", { class: "btn", href: "/#how", text: "See how MallDrop works" }) : null])]);
   }
 
   function collection(data) {
@@ -124,7 +128,8 @@
     show(title(i), [header(true), el("main", { class: "wrap one" }, [photo(i), el("div", {}, [
       el("h1", { text: title(i) }), price ? el("p", { class: "p", text: price }) : null,
       i.brand ? el("p", { class: "br", text: i.brand }) : null,
-      data.username ? who(data, "shared this") : null,
+      data.username ? byline("Shared by", data) : null,
+      data.saved_by && data.saved_by.username ? byline("Saved by", data.saved_by) : null,
       i.note ? el("p", { class: "note", text: i.note }) : null,
       webLink(i.url) ? storeLink(i, { class: "btn", text: "View at store" }) : null,
       price ? el("p", { class: "small", text: "The price is from when it was saved, so the store's may be different." }) : null
@@ -141,7 +146,7 @@
     var later = el("button", { class: "later", type: "button", text: APP_STORE ? "Not now" : "Keep looking" });
     var box = el("dialog", { class: "offer", "aria-labelledby": "offer-title" }, [el("div", { class: "in" }, [
       close, el("div", { class: "duo" }, [data.username ? face(data) : null, el("img", { class: "icon", src: "/assets/icon.png", alt: "" })]),
-      el("h2", { id: "offer-title", text: data.username ? "@" + data.username + (kind === "c" ? " made this list in MallDrop" : " saved this in MallDrop") : "This was shared from MallDrop" }),
+      el("h2", { id: "offer-title", text: data.username ? "@" + data.username + (kind === "c" ? " made this list in MallDrop" : " shared this from MallDrop") : "This was shared from MallDrop" }),
       el("p", { text: (kind === "c" ? "Save this list and make your own, from any shop." : "Save things you want from any shop, and make your own lists.") +
         (APP_STORE ? "" : " It\u2019s coming soon to iPhone.") }),
       APP_STORE ? el("a", { class: "badge", href: APP_STORE }, [el("img", { src: "/assets/app-store-badge.svg", alt: "Download on the App Store" })])
@@ -167,7 +172,8 @@
       body: JSON.stringify({ p_kind: kind, p_id: id }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        if (!data) message("This " + thing + " isn't available", "The person who shared it may have turned sharing off or deleted it. Ask them for a new link.", false);
+        if (!data && kind === "p") message("This isn't available", "The person who saved it may have stopped sharing it.", false, false, true);
+        else if (!data) message("This " + thing + " isn't available", "The person who shared it may have turned sharing off or deleted it. Ask them for a new link.", false);
         else { (kind === "c" ? collection : product)(data); setTimeout(function () { offerApp(data); }, 1500); }
       })
       .catch(function () { message("We couldn't open this " + thing, "Check your internet connection, then try again.", true, true); })
