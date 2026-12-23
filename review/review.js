@@ -28,15 +28,56 @@
   function withdrawn() { show("This report was withdrawn", ["The person who sent it changed their mind. There’s nothing left to do."]); }
 
   function start() {
-    var m = location.hash.match(/^#([0-9a-f]{64})\.(keep|remove|remove_person)$/);
+    var m = location.hash.match(/^#([0-9a-f]{64})\.(keep|remove|remove_person|photo)$/);
     if (!m) return gone();
     card.textContent = ""; card.appendChild(el("p", {}, "Loading…"));
-    call({ token: m[1] }).then(function (r) { if (r) ask(m[1], m[2], r); else gone(); })
+    var isPhoto = m[2] === "photo";
+    call(isPhoto ? { token: m[1], photo: true } : { token: m[1] })
+      .then(function (r) { if (!r) gone(); else if (isPhoto) secondLook(m[1], r); else ask(m[1], m[2], r); })
       .catch(function () {
         var again = el("button", { type: "button", class: "main" }, "Try again");
         again.onclick = start;
         show("Couldn’t load the report", ["Check your connection and try again."], [again]);
       });
+  }
+
+  // A refused photo its owner asked us to look at again. It stays hidden until you ask for it.
+  function answered(r) {
+    var who = "@" + r.username;
+    if (r.status === "allowed") return show("Photo added", [r.used === false ? who + " has picked a different photo since, so this one wasn’t used." : "It’s now " + who + "’s " + (r.profile ? "profile" : "product") + " photo."]);
+    if (r.status === "refused") return show("Photo refused", ["It has been deleted, and it was never shown to anyone else."]);
+    show("They sent a newer photo", [who + " asked about a different photo instead. Look for the newer email."]);
+  }
+  function secondLook(token, r) {
+    if (r.status !== "waiting") return answered(r);
+    var who = "@" + r.username;
+    var problem = el("p", { class: "problem", role: "alert" });
+    var frame = el("div", {});
+    var see = el("button", { type: "button", class: "main" }, "Show the photo");
+    var yes = el("button", { type: "button", class: "main", disabled: "" }, "Allow it");
+    var no = el("button", { type: "button", class: "red" }, "Refuse and delete it");
+    function send(action, then) {
+      see.disabled = yes.disabled = no.disabled = true; problem.textContent = "";
+      call({ token: token, photo: true, action: action }).then(function (x) { if (x) then(x); else gone(); }).catch(function () {
+        problem.textContent = "That didn’t work. Check your connection and try again.";
+        see.disabled = no.disabled = false; yes.disabled = !frame.firstChild;
+      });
+    }
+    see.onclick = function () {
+      send("show", function (x) {
+        if (!x.url) return answered(x);
+        var img = el("img", { class: "photo big", alt: "The refused photo", referrerpolicy: "no-referrer" });
+        img.onload = function () { yes.disabled = no.disabled = false; see.remove(); };
+        img.onerror = function () { frame.textContent = ""; problem.textContent = "The photo didn’t load. Try again."; see.disabled = no.disabled = false; };
+        img.src = x.url; frame.textContent = ""; frame.appendChild(img);
+      });
+    };
+    yes.onclick = function () { send("allow", answered); };
+    no.onclick = function () { send("refuse", answered); };
+    show("Second look", [
+      who + " wants this as their " + (r.profile ? "profile photo" : "product photo") + ". MallDrop refused it: " + r.reason + ".",
+      "If it could show a child in a sexual way, don’t allow or refuse it here, and don’t save it or send it to anyone. Report it at report.cybertip.org.",
+    ], [frame, problem, see, yes, no]);
   }
 
   function ask(token, action, r) {
