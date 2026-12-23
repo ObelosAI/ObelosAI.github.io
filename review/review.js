@@ -25,6 +25,8 @@
   }
   function gone() { show("This link doesn’t work", ["It may be incomplete or more than 30 days old."]); }
 
+  function withdrawn() { show("This report was withdrawn", ["The person who sent it changed their mind. There’s nothing left to do."]); }
+
   function start() {
     var m = location.hash.match(/^#([0-9a-f]{64})\.(keep|remove|remove_person)$/);
     if (!m) return gone();
@@ -39,6 +41,7 @@
 
   function ask(token, action, r) {
     var who = "@" + r.username, person = action === "remove_person", keep = action === "keep";
+    if (r.status === "withdrawn") return withdrawn();
     if (person && !r.person_exists) return show(who + " is already gone", ["Their account has been deleted. There’s nothing left to do."]);
     if (!person && r.kind !== "person" && !r.item_exists) return show("Already gone", ["This " + r.kind + " has been deleted. There’s nothing left to do."]);
     if (!person && r.kind === "person" && !r.person_exists) return show(who + " is already gone", ["Their account has been deleted. There’s nothing left to do."]);
@@ -74,7 +77,7 @@
     no.onclick = function () { show("Nothing changed", ["The report is still waiting for an answer. You can use the buttons in the email again."]); };
     go.onclick = function () {
       go.disabled = no.disabled = true; go.textContent = "Working…"; problem.textContent = "";
-      call({ token: token, action: action }).then(function (ok) { if (ok) show(done[0], [done[1]]); else gone(); })
+      call({ token: token, action: action }).then(function (ok) { if (ok && ok.status === "withdrawn") withdrawn(); else if (ok) show(done[0], [done[1]]); else gone(); })
         .catch(function () {
           problem.textContent = "That didn’t work. Check your connection and try again.";
           go.disabled = no.disabled = false; go.textContent = yes;
