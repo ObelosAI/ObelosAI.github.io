@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report | MallDrop</title>
+<link rel="icon" href="/assets/icon.png">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 20px;font:17px/1.5 Inter,system-ui,sans-serif;color:#24100a;background:#fbf7f0}
+main{max-width:440px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:32px}
+.brand img{width:36px;height:36px;border-radius:9px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;overflow-wrap:anywhere}
+p{margin:0 0 16px;overflow-wrap:anywhere}
+.photo{display:block;width:150px;max-height:220px;object-fit:cover;border-radius:10px;margin:0 0 20px}
+button{display:block;width:100%;min-height:52px;margin:0 0 10px;border-radius:12px;border:1px solid #24100a;background:none;color:inherit;font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
+button.main{background:#24100a;color:#fff}
+button.red{background:#b3261e;border-color:#b3261e;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #b9492f;outline-offset:3px}
+.problem{color:#9c2c1a;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="/assets/icon.png" alt="">MallDrop</div>
+<div id="card" aria-live="polite"><p>Loading…</p></div>
+<noscript><p>Turn on JavaScript to answer this report.</p></noscript>
+</main>
+<script src="/review/review.js"></script>
+</body>
+</html>
