@@ -63,11 +63,24 @@
 .shared .row span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .shared .row span+span{flex:none;overflow-wrap:normal;white-space:nowrap}
 .shared .one .small{padding:14px 0 0}
+/* Who shared it. */
+.shared .who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.shared .who div+div{min-width:0}
+.shared .who b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.shared .who span{font-size:16px}
+.face{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f8dc97;color:#24100a;font-size:22px;font-weight:700}
+.face img{width:100%;height:100%;object-fit:cover}
+.shared .one .face img{border-radius:0}
 /* "Get the app" popup: a sheet at the bottom on phones, centred on computers. */
 .offer{border:0;padding:0;width:min(420px,100% - 32px);max-width:none;border-radius:22px;background:#fbf7f0;color:#24100a;box-shadow:0 24px 70px rgba(36,16,10,.4)}
 .offer::backdrop{background:rgba(36,16,10,.55)}
 .offer .in{position:relative;padding:32px 28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.offer img{width:72px;height:72px;border-radius:16px;box-shadow:0 2px 10px rgba(36,16,10,.16)}
+.offer .duo{position:relative;min-width:72px;min-height:72px}
+.offer .icon{width:72px;height:72px;border-radius:16px;box-shadow:0 2px 10px rgba(36,16,10,.16)}
+.offer .face{width:84px;height:84px;font-size:36px}
+.offer .face+.icon{position:absolute;right:-8px;bottom:-6px;width:36px;height:36px;border-radius:9px;border:2px solid #fbf7f0;box-shadow:none}
+.offer .badge{margin-top:22px}.offer .badge img{height:54px}
+.shared .offer h2{overflow-wrap:anywhere}
 .shared .offer h2{font-size:28px;margin-top:18px}
 .offer p{margin-top:10px;font-size:17px}
 .shared .offer .btn{width:100%;margin-top:22px}

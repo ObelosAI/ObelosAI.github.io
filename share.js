@@ -47,6 +47,19 @@
     box.appendChild(img);
     return box;
   }
+  // Profile photo of whoever shared this, or the first letter of their name.
+  function face(data) {
+    var box = el("div", { class: "face", "aria-hidden": "true" }), src = webLink(data.avatar_url, true);
+    var letter = function () { box.textContent = (data.username || "?").charAt(0).toUpperCase(); };
+    if (!src) { letter(); return box; }
+    var img = el("img", { src: src, alt: "", width: 84, height: 84 });
+    img.onerror = letter;
+    box.appendChild(img);
+    return box;
+  }
+  function who(data, text) {
+    return el("div", { class: "who" }, [face(data), el("div", {}, [el("b", { text: "@" + data.username }), el("span", { text: text })])]);
+  }
   function storeLink(item, props, children) {
     var url = webLink(item.url);
     if (!url) return el("div", props, children);
@@ -88,11 +101,11 @@
 
   function collection(data) {
     var items = data.items, notes = items.some(function (i) { return i.note; });
-    var count = !items.length ? "" : items.length + (items.length === 1 ? " thing" : " things") + (notes ? ", with notes." : ".");
+    var count = items.length + (items.length === 1 ? " thing" : " things") + (notes ? ", with notes" : "");
     var name = data.name || "Shared collection";
     show(name, [
       header(true, el("div", { class: "head" }, [el("h1", { text: name }),
-        el("p", { class: "by", text: (data.username ? "Shared by @" + data.username + ". " : "") + count })])),
+        data.username ? who(data, items.length ? "shared " + count : "shared this list") : el("p", { class: "by", text: count })])),
       el("main", { class: "wrap" }, items.length ? [
         el("ul", { class: "list" }, items.map(function (i) {
           var price = money(i);
@@ -108,10 +121,10 @@
   }
   function product(data) {
     var i = data.items[0], price = money(i);
-    var by = [i.brand, data.username ? "Shared by @" + data.username : null].filter(Boolean).join(". ");
     show(title(i), [header(true), el("main", { class: "wrap one" }, [photo(i), el("div", {}, [
       el("h1", { text: title(i) }), price ? el("p", { class: "p", text: price }) : null,
-      by ? el("p", { class: "br", text: by + "." }) : null,
+      i.brand ? el("p", { class: "br", text: i.brand }) : null,
+      data.username ? who(data, "shared this") : null,
       i.note ? el("p", { class: "note", text: i.note }) : null,
       webLink(i.url) ? storeLink(i, { class: "btn", text: "View at store" }) : null,
       price ? el("p", { class: "small", text: "The price is from when it was saved, so the store's may be different." }) : null
@@ -120,17 +133,19 @@
 
   // Phones with MallDrop open the link in the app, so visitors here usually don't
   // have it. Closing the popup keeps it away for a week.
-  function offerApp() {
+  function offerApp(data) {
     var KEY_CLOSED = "malldrop-offer-closed", week = 7 * 24 * 60 * 60 * 1000, closed = 0;
     try { closed = Number(localStorage.getItem(KEY_CLOSED)) || 0; } catch (e) {}
     if (Date.now() - closed < week || /Android/i.test(navigator.userAgent) || document.querySelector("dialog")) return;
     var close = el("button", { class: "x", type: "button", "aria-label": "Close" }, [el("span", { "aria-hidden": "true", text: "\u00d7" })]);
     var later = el("button", { class: "later", type: "button", text: APP_STORE ? "Not now" : "Keep looking" });
     var box = el("dialog", { class: "offer", "aria-labelledby": "offer-title" }, [el("div", { class: "in" }, [
-      close, el("img", { src: "/assets/icon.png", alt: "" }),
-      el("h2", { id: "offer-title", text: APP_STORE ? "Get MallDrop for iPhone" : "MallDrop is coming soon to iPhone" }),
-      el("p", { text: "Save things you want from any shop, and share your own lists." }),
-      APP_STORE ? el("a", { class: "btn", href: APP_STORE, text: "Download the app" }) : el("a", { class: "btn", href: "/#how", text: "See how it works" }),
+      close, el("div", { class: "duo" }, [data.username ? face(data) : null, el("img", { class: "icon", src: "/assets/icon.png", alt: "" })]),
+      el("h2", { id: "offer-title", text: data.username ? "@" + data.username + (kind === "c" ? " made this list in MallDrop" : " saved this in MallDrop") : "This was shared from MallDrop" }),
+      el("p", { text: (kind === "c" ? "Save this list and make your own, from any shop." : "Save things you want from any shop, and make your own lists.") +
+        (APP_STORE ? "" : " It\u2019s coming soon to iPhone.") }),
+      APP_STORE ? el("a", { class: "badge", href: APP_STORE }, [el("img", { src: "/assets/app-store-badge.svg", alt: "Download on the App Store" })])
+        : el("a", { class: "btn", href: "/#how", text: "See how it works" }),
       later])]);
     if (!box.showModal) return;
     close.onclick = later.onclick = function () { box.close(); };
@@ -153,7 +168,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (!data) message("This " + thing + " isn't available", "The person who shared it may have turned sharing off or deleted it. Ask them for a new link.", false);
-        else { (kind === "c" ? collection : product)(data); setTimeout(offerApp, 1500); }
+        else { (kind === "c" ? collection : product)(data); setTimeout(function () { offerApp(data); }, 1500); }
       })
       .catch(function () { message("We couldn't open this " + thing, "Check your internet connection, then try again.", true, true); })
       .then(function () { clearTimeout(timer); });
