@@ -3,7 +3,7 @@
   var match = location.pathname.match(/^\/(c|p)\/([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\/?$/);
   if (!match) return;
   var kind = match[1], id = match[2].toLowerCase(), appLink = "malldrop://" + kind + "/" + id;
-  var API = "https://cbicbklhxglayyegbyuf.supabase.co/rest/v1/rpc/get_public_share";
+  var RPC = "https://cbicbklhxglayyegbyuf.supabase.co/rest/v1/rpc/", API = RPC + "get_public_share";
   var KEY = "sb_publishable_8q6bo9dwdZUNcLH4E5HTdw_TlJs9F0d"; // public by design
 
   // Launch day: put the App Store link here. The badge becomes a link and the
@@ -103,6 +103,51 @@
       more ? el("a", { class: "btn", href: "/#how", text: "See how MallDrop works" }) : null])]);
   }
 
+  // "Report this", for people without the app. It reaches the same list as reports from the app.
+  var REASONS = [["nudity", "Nudity or sexual"], ["hate", "Hate or threats"], ["violence", "Violent or graphic"], ["scam", "Scam or fake"], ["other", "Something else"]];
+  function reportLink() {
+    var button = el("button", { class: "flag", type: "button", text: "Report this" });
+    button.onclick = report;
+    return button;
+  }
+  function report() {
+    if (document.querySelector("dialog")) return;
+    var close = el("button", { class: "x", type: "button", "aria-label": "Close" }, [el("span", { "aria-hidden": "true", text: "\u00d7" })]);
+    var send = el("button", { class: "btn", type: "submit", text: "Send report", disabled: "" });
+    var more = el("textarea", { rows: 3, maxlength: 1000, "aria-label": "Anything to add?", placeholder: "Anything to add? (optional)" });
+    var problem = el("p", { class: "problem", role: "alert" });
+    var form = el("form", {}, REASONS.map(function (r) {
+      return el("label", {}, [el("input", { type: "radio", name: "reason", value: r[0] }), el("span", { text: r[1] })]);
+    }).concat([more, problem, send]));
+    var inside = el("div", { class: "in" }, [close, el("h2", { id: "report-title", text: "Report this " + (kind === "c" ? "collection" : "product") }),
+      el("p", { text: "What\u2019s wrong? They won\u2019t know it was you." }), form]);
+    var box = el("dialog", { class: "offer report", "aria-labelledby": "report-title" }, [inside]);
+    if (!box.showModal) return;
+    form.onchange = function () { send.disabled = !form.querySelector(":checked"); };
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var picked = form.querySelector(":checked");
+      if (!picked || send.disabled) return;
+      send.disabled = true; problem.textContent = "";
+      fetch(RPC + "report_public_share", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_kind: kind, p_id: id, p_reason: picked.value, p_details: more.value }) })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          var done = el("button", { class: "btn", type: "button", text: "Done" });
+          done.onclick = function () { box.close(); };
+          inside.textContent = "";
+          [close, el("h2", { id: "report-title", text: "Report sent" }), el("p", { text: "Thank you. We\u2019ll look at it within 24 hours." }), done].forEach(function (n) { inside.appendChild(n); });
+          done.focus();
+        })
+        .catch(function () { problem.textContent = "Your report wasn\u2019t sent. Check your connection and try again."; send.disabled = false; });
+    };
+    close.onclick = function () { box.close(); };
+    box.onclick = function (e) { if (e.target === box) box.close(); };
+    box.onclose = function () { box.remove(); };
+    document.body.appendChild(box);
+    box.showModal();
+  }
+
   function collection(data) {
     var items = data.items, notes = items.some(function (i) { return i.note; });
     var count = items.length + (items.length === 1 ? " thing" : " things") + (notes ? ", with notes" : "");
@@ -119,8 +164,9 @@
             i.note ? el("p", { class: "note", text: i.note }) : null,
             webLink(i.url) ? el("span", { class: "go", text: "View at store" }) : null])]);
         })),
-        items.some(money) ? el("p", { class: "small", text: "Prices are from when each item was saved, so the store's price may be different." }) : null
-      ] : [el("p", { class: "empty", text: "There's nothing in this collection yet." })])
+        items.some(money) ? el("p", { class: "small", text: "Prices are from when each item was saved, so the store's price may be different." }) : null,
+        reportLink()
+      ] : [el("p", { class: "empty", text: "There's nothing in this collection yet." }), reportLink()])
     ]);
   }
   function product(data) {
@@ -132,7 +178,8 @@
       data.saved_by && data.saved_by.username ? byline("Saved by", data.saved_by) : null,
       i.note ? el("p", { class: "note", text: i.note }) : null,
       webLink(i.url) ? storeLink(i, { class: "btn", text: "View at store" }) : null,
-      price ? el("p", { class: "small", text: "The price is from when it was saved, so the store's may be different." }) : null
+      price ? el("p", { class: "small", text: "The price is from when it was saved, so the store's may be different." }) : null,
+      reportLink()
     ])])]);
   }
 

@@ -91,3 +91,12 @@
 .offer button:focus-visible{outline:3px solid #b9492f;outline-offset:-3px}
 @media(max-width:560px){.offer{width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}.offer .in{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:no-preference){.offer[open]{animation:offer .28s ease-out}@keyframes offer{from{transform:translateY(40px);opacity:0}}}
+/* Report this. */
+.flag{display:inline-block;min-height:44px;margin-top:12px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.flag:focus-visible,.report input:focus-visible,.report textarea:focus-visible{outline:3px solid #b9492f;outline-offset:2px}
+.report form{width:100%;margin-top:14px;text-align:left}
+.report label{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid rgba(36,16,10,.15);font-size:16px;cursor:pointer}
+.report input{width:20px;height:20px;margin:0;accent-color:#b9492f}
+.report textarea{display:block;box-sizing:border-box;width:100%;margin-top:14px;padding:10px 12px;border:1px solid #24100a;border-radius:10px;background:#fff;color:inherit;font:inherit;font-size:16px;resize:vertical}
+.report .problem{margin:8px 0 0;color:#9c2c1a;font-weight:600}.report .problem:empty{display:none}
+.report .btn{margin-top:14px;width:100%;border:0;font-family:inherit;cursor:pointer}.report .btn:disabled{opacity:.45;cursor:default}
