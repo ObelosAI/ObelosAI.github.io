@@ -91,7 +91,7 @@
       el("footer", { class: "wrap" }, [
         el("a", { href: "/malldrop-legal/privacy.html", text: "Privacy Policy" }),
         el("a", { href: "/malldrop-legal/terms.html", text: "Terms of Service" }),
-        el("a", { href: "mailto:obelosai@icloud.com", text: "Support" })])
+        el("a", { href: "/support/", text: "Support" })])
     ]));
     Array.prototype.slice.call(document.body.children).forEach(function (n) { if (n.tagName !== "SCRIPT") n.remove(); });
     document.body.insertBefore(page, document.body.firstChild);
